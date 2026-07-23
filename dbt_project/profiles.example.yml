@@ -1,0 +1,29 @@
+# ==========================================================================
+# Example dbt profiles for TimeSeriesAIStudio.
+#
+# This is a TEMPLATE. At runtime the application's WarehouseAdapter renders the
+# real `profiles.yml` from environment config (.env) so no secrets are stored
+# in the repo. Default target is the local SQLite warehouse.
+# ==========================================================================
+tsaistudio:
+  target: local
+  outputs:
+    local:
+      type: sqlite
+      threads: 1
+      database: "database"
+      schema: "main"
+      schemas_and_paths:
+        main: "{{ env_var('TSAISTUDIO_SQLITE_PATH', 'outputs/tsaistudio.db') }}"
+      schema_directory: "outputs"
+
+    # --- Future targets (managed by WarehouseAdapter; enable per deployment) ---
+    # postgres:
+    #   type: postgres
+    #   host: "{{ env_var('TSAISTUDIO_PG_HOST') }}"
+    #   port: 5432
+    #   user: "{{ env_var('TSAISTUDIO_PG_USER') }}"
+    #   password: "{{ env_var('TSAISTUDIO_PG_PASSWORD') }}"
+    #   dbname: "{{ env_var('TSAISTUDIO_PG_DATABASE') }}"
+    #   schema: public
+    #   threads: 4

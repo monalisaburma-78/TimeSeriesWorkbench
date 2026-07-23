@@ -1,0 +1,44 @@
+# ==========================================================================
+# TimeSeriesAIStudio — runtime dependencies
+# Pinned to compatible lower bounds; tighten before release.
+# ==========================================================================
+
+# --- Core / data ---
+python-dotenv>=1.0
+pydantic>=2.6
+pydantic-settings>=2.2
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15.0
+joblib>=1.4
+
+# --- Frontend ---
+streamlit>=1.33
+plotly>=5.20
+
+# --- Persistence / SQL ---
+SQLAlchemy>=2.0
+
+# --- dbt (SQL transformation engine) ---
+dbt-core>=1.7
+dbt-sqlite>=1.7            # default local warehouse adapter
+# Future adapters (add when enabling those warehouses):
+# dbt-postgres>=1.7
+# dbt-snowflake>=1.7
+# dbt-bigquery>=1.7
+# dbt-databricks>=1.7
+
+# --- Classical ML ---
+scikit-learn>=1.4
+xgboost>=2.0
+lightgbm>=4.3
+catboost>=1.2
+
+# --- Time-series specific ---
+prophet>=1.1
+statsforecast>=1.7
+
+# --- Deep learning ---
+tensorflow>=2.16          # Keras ships with TF 2.16+
+
+# NOTE: development/test tooling lives in pyproject.toml [project.optional-dependencies].

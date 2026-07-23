@@ -1,0 +1,36 @@
+# ==========================================================================
+# dbt project configuration for TimeSeriesAIStudio.
+#
+# The end user NEVER edits this or interacts with dbt directly. The application's
+# dbt Integration Layer (src/tsaistudio/dbt_layer) generates models, manages
+# profiles and invokes dbt behind the Streamlit UI.
+# ==========================================================================
+name: "tsaistudio"
+version: "0.1.0"
+config-version: 2
+
+# Profile is generated/managed by the dbt_layer.adapters.WarehouseAdapter.
+profile: "tsaistudio"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Layered modeling convention: staging -> intermediate -> marts.
+# Auto-generated preprocessing/feature models are placed under these folders
+# by the SQLModelGenerator.
+models:
+  tsaistudio:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table

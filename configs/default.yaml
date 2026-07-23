@@ -1,0 +1,34 @@
+# ==========================================================================
+# Default application configuration (non-secret).
+#
+# Keys mirror tsaistudio.infrastructure.config.AppConfig. Anything here is
+# overridden by a `.env` file and then by TSAISTUDIO_-prefixed environment
+# variables (nested via `__`, e.g. TSAISTUDIO_LOGGING__LEVEL=DEBUG).
+# Unknown keys are ignored, so this file may also document intent.
+# ==========================================================================
+app_name: TimeSeriesAIStudio
+
+environment:
+  environment: local          # local | development | staging | production
+  debug: false
+
+database:
+  url: "sqlite:///outputs/tsaistudio.db"
+  echo: false
+
+logging:
+  level: INFO                 # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  console_enabled: true
+  file_enabled: true
+  file_name: tsaistudio.log
+  backup_count: 5
+
+dbt:
+  project_dir: dbt_project
+  target: local
+  threads: 1
+
+ml:
+  default_task: forecasting   # forecasting | regression | classification | anomaly_detection
+  random_seed: 42
+  cv_folds: 5
